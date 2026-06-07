@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R6 Siege — Guía Competitiva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg0:#090909;--bg1:#111115;--bg2:#18181E;--bg3:#1E1E26;--bg4:#25252F;--text0:#FFFFFF;--text1:#D4D6E4;--text2:#9496A8;--text3:#5A5C6E;--accent:#E62709;--atk:#E62709;--atk-d:rgba(230,39,9,.14);--def:#1E65FF;--def-d:rgba(30,101,255,.14);--yellow:#F5A623;--green:#1DB954;--b1:rgba(255,255,255,.06);--b2:rgba(255,255,255,.1);--b3:rgba(255,255,255,.17);--r:6px;--rl:10px;}
+*{margin:0;padding:0;box-sizing:border-box;}html{font-size:15px;}
+body{background:var(--bg0);color:var(--text0);font-family:'Barlow',sans-serif;font-weight:400;line-height:1.55;min-height:100vh;}
+::-webkit-scrollbar{width:3px;height:3px;}::-webkit-scrollbar-track{background:var(--bg0);}::-webkit-scrollbar-thumb{background:var(--b3);}
+
+/* NAV */
+.topbar{background:var(--bg1);border-bottom:1px solid var(--b1);padding:0 1.5rem;display:flex;align-items:stretch;position:sticky;top:0;z-index:200;height:52px;}
+.logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.3rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text0);display:flex;align-items:center;padding-right:1.25rem;border-right:1px solid var(--b1);margin-right:.5rem;white-space:nowrap;}
+.logo em{color:var(--accent);font-style:normal;}
+.nav-tabs{display:flex;list-style:none;overflow-x:auto;scrollbar-width:none;flex:1;}
+.nav-tabs::-webkit-scrollbar{display:none;}
+.nav-tabs a{display:flex;align-items:center;padding:0 1rem;height:100%;font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text2);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s;}
+.nav-tabs a:hover{color:var(--text1);}
+.nav-tabs a.active{color:var(--text0);border-bottom-color:var(--accent);}
+.topbar-right{display:flex;align-items:center;gap:.5rem;margin-left:auto;}
+.season-chip{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:#fff;padding:3px 10px;border-radius:2px;}
+.icon-btn{background:none;border:1px solid var(--b2);color:var(--text2);width:32px;height:32px;border-radius:var(--r);cursor:pointer;font-size:.95rem;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.icon-btn:hover{border-color:var(--b3);color:var(--text1);}
+
+/* SECTIONS */
+.section{display:none;padding:2rem 1.5rem;max-width:1440px;margin:0 auto;}
+.section.active{display:block;}
+
+/* TYPOGRAPHY */
+.page-hdr{margin-bottom:1.75rem;}
+.page-hdr h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.4rem;text-transform:uppercase;letter-spacing:.04em;line-height:1;margin-bottom:.35rem;}
+.page-hdr h1 em{color:var(--accent);font-style:normal;}
+.page-hdr p{color:var(--text2);font-size:.9rem;}
+.sec-label{font-family:'Barlow Condensed',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem;}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--b1);}
+.divider{height:1px;background:var(--b1);margin:1.5rem 0;}
+.tag{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:2px;}
+
+/* SEARCH */
+.search-row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:1.25rem;}
+.s-input{background:var(--bg2);border:1px solid var(--b2);color:var(--text0);font-family:'Barlow',sans-serif;font-size:.9rem;padding:.5rem .9rem;outline:none;border-radius:var(--r);transition:border-color .15s;}
+.s-input:focus{border-color:var(--accent);}
+.s-input::placeholder{color:var(--text3);}
+.s-input.sm{max-width:200px;}
+
+/* MAPS */
+.maps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1px;background:var(--b1);}
+.map-card{background:var(--bg1);padding:1.15rem;transition:background .15s;position:relative;}
+.map-card:hover{background:var(--bg2);}
+.map-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.9rem;}
+.map-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1rem;text-transform:uppercase;letter-spacing:.05em;}
+.map-edit-btn{background:none;border:none;color:var(--text3);font-size:.75rem;cursor:pointer;padding:2px 6px;border-radius:3px;transition:all .15s;opacity:0;}
+.map-card:hover .map-edit-btn{opacity:1;}
+.map-edit-btn:hover{background:var(--bg3);color:var(--text1);}
+.tag-ranked{background:var(--atk-d);color:#FF6B50;}
+.tag-dm{background:rgba(245,166,35,.14);color:var(--yellow);}
+.tag-new{background:var(--atk-d);color:var(--accent);margin-left:6px;}
+.zones{display:flex;flex-direction:column;gap:8px;}
+.zone-row{display:grid;grid-template-columns:1fr 70px auto;align-items:center;gap:10px;}
+.zone-name{font-size:.82rem;color:var(--text2);line-height:1.2;}
+.zone-name.z1{color:var(--text0);font-weight:500;}
+.zone-bar{height:3px;background:var(--b1);border-radius:2px;overflow:hidden;}
+.zone-fill{height:100%;border-radius:2px;background:var(--text3);}
+.zone-fill.z1{background:var(--accent);}
+.zone-fill.z2{background:var(--yellow);}
+.zone-pct{font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;text-align:right;min-width:32px;}
+.zone-pct.z1{color:var(--accent);}
+.zone-pct.z2{color:var(--yellow);}
+
+/* BANS */
+.bans-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+@media(max-width:720px){.bans-grid{grid-template-columns:1fr;}}
+.ban-card{background:var(--bg2);border:1px solid var(--b1);border-radius:var(--r);padding:1rem 1.1rem;margin-bottom:.5rem;display:flex;gap:.9rem;transition:border-color .15s;}
+.ban-card:hover{border-color:var(--b2);}
+.ban-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2rem;line-height:1;min-width:26px;color:var(--text3);}
+.bn-r1{color:var(--accent);}
+.bn-r2{color:var(--yellow);}
+.bn-r3{color:var(--text2);}
+.ban-body{flex:1;min-width:0;}
+.ban-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px;}
+.chip{display:inline-block;font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:2px;margin-bottom:6px;}
+.chip-h{background:var(--atk-d);color:#FF6B50;}
+.chip-m{background:rgba(245,166,35,.15);color:var(--yellow);}
+.ban-reason{font-size:.84rem;color:var(--text2);line-height:1.45;}
+.source-note{font-size:.78rem;color:var(--text3);margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--b1);}
+
+/* OPERATOR GRID */
+.filter-row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1.25rem;}
+.filter-btn{background:var(--bg2);border:1px solid var(--b2);color:var(--text2);font-family:'Barlow Condensed',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:var(--r);cursor:pointer;transition:all .15s;}
+.filter-btn:hover{color:var(--text1);border-color:var(--b3);}
+.fa{background:var(--bg4);border-color:var(--b3);color:var(--text0);}
+.fa-atk{background:var(--atk-d);border-color:rgba(230,39,9,.3);color:#FF6B50;}
+.fa-def{background:var(--def-d);border-color:rgba(30,101,255,.3);color:#6B9FFF;}
+.op-count{font-size:.8rem;color:var(--text3);}
+.op-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:1px;background:var(--b1);}
+.op-card{background:var(--bg1);cursor:pointer;transition:background .15s;overflow:hidden;}
+.op-card:hover{background:var(--bg3);}
+.op-stripe{height:3px;}
+.op-stripe.atk{background:var(--atk);}
+.op-stripe.def{background:var(--def);}
+.op-body{padding:.85rem .9rem;display:flex;flex-direction:column;gap:.5rem;}
+.op-icon{width:38px;height:38px;border-radius:4px;background:var(--bg3);overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.op-icon img{width:100%;height:100%;object-fit:cover;}
+.op-icon-ph{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:.9rem;color:var(--text3);}
+.op-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.95rem;text-transform:uppercase;letter-spacing:.04em;}
+.op-meta{display:flex;align-items:center;gap:.5rem;}
+.op-badge{font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:2px;}
+.ob-atk{background:var(--atk-d);color:#FF6B50;}
+.ob-def{background:var(--def-d);color:#6B9FFF;}
+.spd{display:flex;gap:3px;align-items:center;}
+.sd{width:5px;height:5px;border-radius:50%;background:var(--b2);}
+.sd.on{background:var(--text2);}
+
+/* OP DETAIL */
+.op-detail{display:none;}
+.op-detail.show{display:block;}
+.grid-wrap.hide{display:none;}
+.back-btn{background:none;border:1px solid var(--b2);color:var(--text2);font-family:'Barlow Condensed',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:var(--r);cursor:pointer;margin-bottom:1.5rem;display:inline-flex;align-items:center;gap:6px;transition:all .15s;}
+.back-btn:hover{border-color:var(--b3);color:var(--text0);}
+.detail-hero{display:flex;align-items:flex-start;gap:1.2rem;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--b1);}
+.d-icon{width:60px;height:60px;border-radius:6px;background:var(--bg3);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.d-icon img{width:100%;height:100%;object-fit:cover;}
+.d-icon-ph{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.4rem;color:var(--text3);}
+.d-info{flex:1;}
+.d-name{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.8rem;text-transform:uppercase;letter-spacing:.04em;line-height:.95;margin-top:.3rem;}
+.d-spd{display:flex;align-items:center;gap:.4rem;margin-top:.5rem;}
+.d-spd-lbl{font-size:.78rem;color:var(--text3);}
+.ability-box{background:var(--bg2);border:1px solid var(--b1);border-left:3px solid var(--accent);border-radius:0 var(--r) var(--r) 0;padding:1rem 1.2rem;margin-bottom:1.5rem;}
+.ab-tag{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.3rem;}
+.ab-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.1rem;color:var(--text0);margin-bottom:.35rem;}
+.ab-desc{font-size:.88rem;color:var(--text2);line-height:1.5;}
+.loadout-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+@media(max-width:660px){.loadout-grid{grid-template-columns:1fr;}}
+.lcard{background:var(--bg2);border:1px solid var(--b1);border-radius:var(--rl);padding:1.2rem;}
+.lcard-label{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-bottom:.7rem;}
+.w-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.25rem;text-transform:uppercase;letter-spacing:.03em;color:var(--text0);margin-bottom:.9rem;padding-bottom:.7rem;border-bottom:1px solid var(--b1);}
+.att-grid{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;}
+.att-item{background:var(--bg3);border-radius:var(--r);padding:.5rem .65rem;}
+.att-key{font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:.2rem;}
+.att-val{font-size:.84rem;color:var(--text1);font-weight:500;line-height:1.2;}
+.lcard-alt{margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--b1);}
+.lcard-alt-lbl{font-size:.63rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:.3rem;}
+.lcard-alt-val{font-size:.84rem;color:var(--text2);}
+.gadget-card{background:var(--bg2);border:1px solid var(--b1);border-radius:var(--rl);padding:1.2rem;margin-bottom:1.5rem;}
+.gadget-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem;}
+.g-chip{font-size:.82rem;font-weight:500;padding:5px 14px;border-radius:4px;border:1px solid var(--b2);color:var(--text1);background:var(--bg3);}
+.g-chip.pref{background:var(--atk-d);border-color:rgba(230,39,9,.3);color:#FF8570;font-weight:600;}
+.pref-note{font-size:.75rem;color:var(--text3);margin-top:.6rem;}
+
+/* RULES */
+.rules-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:.75rem;margin-bottom:1.5rem;}
+.rule-card{background:var(--bg2);border:1px solid var(--b1);border-radius:var(--rl);padding:1.1rem;border-left:3px solid var(--accent);}
+.rule-slot{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.3rem;}
+.rule-title{font-weight:600;font-size:.9rem;color:var(--text0);margin-bottom:.4rem;}
+.rule-desc{font-size:.84rem;color:var(--text2);line-height:1.45;}
+.role-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:.75rem;}
+.role-card{background:var(--bg2);border:1px solid var(--b1);border-radius:var(--rl);padding:1.1rem;}
+.role-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem;}
+.role-desc{font-size:.84rem;color:var(--text2);line-height:1.45;}
+.role-desc strong{color:var(--text1);font-weight:600;}
+
+/* SETTINGS */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:300;justify-content:flex-end;}
+.overlay.show{display:flex;}
+.panel{background:var(--bg2);border-left:1px solid var(--b2);width:340px;min-height:100vh;padding:1.5rem;display:flex;flex-direction:column;gap:1rem;overflow-y:auto;}
+.panel-hdr{display:flex;justify-content:space-between;align-items:center;padding-bottom:1rem;border-bottom:1px solid var(--b1);}
+.panel-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.1rem;text-transform:uppercase;letter-spacing:.06em;}
+.close-btn{background:none;border:none;color:var(--text2);font-size:1.1rem;cursor:pointer;padding:4px;line-height:1;transition:color .15s;}
+.close-btn:hover{color:var(--text0);}
+.form-group{display:flex;flex-direction:column;gap:.35rem;}
+.form-group label{font-family:'Barlow Condensed',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);}
+.form-input{background:var(--bg3);border:1px solid var(--b2);color:var(--text0);font-family:'Barlow',sans-serif;font-size:.85rem;padding:.55rem .8rem;border-radius:var(--r);outline:none;width:100%;transition:border-color .15s;}
+.form-input:focus{border-color:var(--accent);}
+.form-hint{font-size:.78rem;color:var(--text3);line-height:1.4;}
+.form-hint a{color:var(--def);text-decoration:none;}
+.form-hint a:hover{text-decoration:underline;}
+.api-status{font-size:.78rem;padding:.5rem .8rem;border-radius:var(--r);}
+.as-idle{background:var(--bg3);color:var(--text3);}
+.as-ok{background:rgba(29,185,84,.1);color:var(--green);}
+.as-err{background:var(--atk-d);color:#FF6B50;}
+.primary-btn{background:var(--accent);border:none;color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:9px 16px;border-radius:var(--r);cursor:pointer;width:100%;transition:opacity .15s;}
+.primary-btn:hover{opacity:.85;}
+.info-box{background:var(--bg3);border-radius:var(--r);padding:.85rem;font-size:.8rem;color:var(--text2);line-height:1.5;}
+.info-box strong{color:var(--text1);font-weight:600;}
+.panel-footer{font-size:.75rem;color:var(--text3);text-align:center;padding-top:1rem;border-top:1px solid var(--b1);margin-top:auto;}
+
+/* MAP EDIT MODAL */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:400;align-items:center;justify-content:center;padding:1rem;}
+.modal.show{display:flex;}
+.modal-box{background:var(--bg2);border:1px solid var(--b2);border-radius:var(--rl);padding:1.5rem;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;}
+.modal-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.2rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:1.2rem;}
+.modal-zones{display:flex;flex-direction:column;gap:.7rem;margin-bottom:1.2rem;}
+.zone-edit-row{display:grid;grid-template-columns:1fr 70px;gap:.5rem;align-items:center;}
+.zone-edit-row input{background:var(--bg3);border:1px solid var(--b2);color:var(--text0);font-family:'Barlow',sans-serif;font-size:.84rem;padding:.4rem .7rem;border-radius:var(--r);outline:none;width:100%;transition:border-color .15s;}
+.zone-edit-row input:focus{border-color:var(--accent);}
+.modal-btns{display:flex;gap:.5rem;justify-content:flex-end;}
+.sec-btn{background:var(--bg3);border:1px solid var(--b2);color:var(--text2);font-family:'Barlow Condensed',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:var(--r);cursor:pointer;transition:all .15s;}
+.sec-btn:hover{border-color:var(--b3);color:var(--text1);}
+
+.footer{border-top:1px solid var(--b1);padding:1.25rem 1.5rem;text-align:center;font-size:.76rem;color:var(--text3);}
+.footer a{color:var(--def);text-decoration:none;}
+@media(max-width:600px){.section{padding:1.25rem 1rem;}.maps-grid{grid-template-columns:1fr;}.op-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));}.d-name{font-size:2rem;}.page-hdr h1{font-size:1.9rem;}.panel{width:100%;}}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="logo">R6 <em>Siege</em></div>
+  <ul class="nav-tabs">
+    <li><a href="#" class="active" data-tab="mapas">Mapas</a></li>
+    <li><a href="#" data-tab="bans">Bans</a></li>
+    <li><a href="#" data-tab="armas">Armería</a></li>
+    <li><a href="#" data-tab="reglas">Accesorios</a></li>
+  </ul>
+  <div class="topbar-right">
+    <div class="season-chip" id="season-chip">Y11S2</div>
+    <button class="icon-btn" id="settings-btn" title="Configuración / API">⚙</button>
+  </div>
+</nav>
+
+<!-- SETTINGS PANEL -->
+<div class="overlay" id="overlay">
+  <div class="panel">
+    <div class="panel-hdr">
+      <span class="panel-title">Configuración</span>
+      <button class="close-btn" id="close-settings">✕</button>
+    </div>
+
+    <div class="form-group">
+      <label>r6data.com API Key</label>
+      <input class="form-input" id="api-input" type="password" placeholder="Tu API key…">
+      <div class="form-hint">Obtené tu clave gratuita en <a href="https://r6data.com/dashboard" target="_blank">r6data.com/dashboard</a>. Carga íconos de operadores y verifica la temporada actual en tiempo real.</div>
+      <div class="api-status as-idle" id="api-status">Sin configurar</div>
+    </div>
+
+    <button class="primary-btn" id="save-api-btn">Guardar y conectar</button>
+
+    <div class="form-group">
+      <label>Actualización automática — guía</label>
+      <div class="info-box">
+        <strong>Qué se auto-actualiza con la API:</strong><br>
+        · Íconos de todos los operadores<br>
+        · Nombre de temporada actual<br><br>
+        <strong>Qué NO se puede auto-actualizar:</strong><br>
+        Ban rates, winrates de zonas y loadouts óptimos — cambian con cada parche y requieren curación manual.<br><br>
+        <strong>Para actualización periódica gratis:</strong><br>
+        1. Subí el archivo a GitHub Pages (gratis)<br>
+        2. Configurá un GitHub Action semanal que llame al endpoint <code>/api/maps</code> de r6data y actualice la data<br>
+        3. Los commits automáticos reflejan cambios en la web sin costo<br><br>
+        Pedime el workflow YAML si lo querés configurar.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Editar zonas de mapas</label>
+      <div class="form-hint">Hacé clic en el ícono ✎ que aparece al pasar el mouse por cualquier mapa para corregir los nombres de zona desde la interfaz. Los cambios se guardan localmente.</div>
+    </div>
+
+    <div class="panel-footer" id="panel-footer">Y11S2 · Jun 2026 · Datos: Ubisoft + r6data.com</div>
+  </div>
+</div>
+
+<!-- MAP EDIT MODAL -->
+<div class="modal" id="map-modal">
+  <div class="modal-box">
+    <div class="modal-title" id="modal-map-name">Editar zonas</div>
+    <div class="modal-zones" id="modal-zones"></div>
+    <div class="modal-btns">
+      <button class="sec-btn" id="modal-cancel">Cancelar</button>
+      <button class="primary-btn" id="modal-save" style="width:auto;padding:7px 18px">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAPAS -->
+<section id="tab-mapas" class="section active">
+  <div class="page-hdr">
+    <h1>Winrate por <em>Zona</em></h1>
+    <p>Distribución de winrate defensor · Meta Campeón · Clic en ✎ para corregir nombres de zona</p>
+  </div>
+  <div class="search-row">
+    <input class="s-input" id="map-search" placeholder="Buscar mapa…">
+  </div>
+  <div class="maps-grid" id="maps-grid"></div>
+</section>
+
+<!-- BANS -->
+<section id="tab-bans" class="section">
+  <div class="page-hdr">
+    <h1>Bans <em>Recomendados</em></h1>
+    <p>Datos oficiales Ubisoft Y11S1.2 · Platino+ PC · Abril 2026</p>
+  </div>
+  <div class="bans-grid">
+    <div>
+      <div class="sec-label">Atacantes — bans por prioridad</div>
+      <div id="atk-bans"></div>
+    </div>
+    <div>
+      <div class="sec-label">Defensores — bans por prioridad</div>
+      <div id="def-bans"></div>
+    </div>
+  </div>
+  <p class="source-note">Fuente: Ubisoft Y11S1.2 Designer's Notes · 13 abr 2026 · Platino+ PC. Dokkaebi reworkeada en Y11S2 (Jegeo Payload) — ban rate en actualización.</p>
+</section>
+
+<!-- ARMERÍA -->
+<section id="tab-armas" class="section">
+  <div class="page-hdr">
+    <h1>Armería de <em>Operadores</em></h1>
+    <p>Equipamiento óptimo Y11S2 · Seleccioná un operador para ver el loadout completo</p>
+  </div>
+  <div class="filter-row">
+    <button class="filter-btn fa" data-side="all">Todos</button>
+    <button class="filter-btn" data-side="ATK">Atacantes</button>
+    <button class="filter-btn" data-side="DEF">Defensores</button>
+    <input class="s-input sm" id="op-search" placeholder="Buscar operador…">
+    <span class="op-count" id="op-count"></span>
+  </div>
+  <div class="grid-wrap" id="grid-wrap">
+    <div class="op-grid" id="op-grid"></div>
+  </div>
+  <div class="op-detail" id="op-detail">
+    <button class="back-btn" id="back-btn">← Todos los operadores</button>
+    <div id="detail-content"></div>
+  </div>
+</section>
+
+<!-- REGLAS -->
+<section id="tab-reglas" class="section">
+  <div class="page-hdr">
+    <h1>Guía de <em>Accesorios</em></h1>
+    <p>Reglas generales para construir cualquier loadout competitivo</p>
+  </div>
+  <div class="sec-label">Reglas por slot</div>
+  <div class="rules-grid" id="rules-grid"></div>
+  <div class="divider"></div>
+  <div class="sec-label">Prioridades por rol</div>
+  <div class="role-grid" id="role-grid"></div>
+</section>
+
+<div class="footer">R6 Siege Guía Competitiva · Y11S2 Operation System Override · No afiliado con Ubisoft · <a href="https://r6data.com" target="_blank">r6data.com</a></div>
+
+<script>
+/* ══ DATA ══════════════════════════════════════════════
+   Zonas: nombres en español latino (MX) tomados del juego.
+   Casino Calypso confirmado por el usuario.
+   Otros mapas: nombres oficiales del juego + corrección manual disponible via UI.
+   ⚠ Si encontrás un nombre incorrecto, usá el botón ✎ en la tarjeta del mapa.
+══════════════════════════════════════════════════════ */
+const DEFAULT_MAPS=[
+{id:"casino",name:"Casino Calypso",tag:"ranked",isNew:true,zones:[
+  {n:"Sala de Fumadores / Piscina",p:50},
+  {n:"Blackjack / Póquer",p:40},
+  {n:"Bar / Sala de Apuestas",p:6},
+  {n:"Sala CCT / Punto de Control de Cámara",p:4}
+]},
+{id:"frontera",name:"Frontera",tag:"ranked",zones:[
+  {n:"Armería / Archivos",p:50},
+  {n:"Aduanas / Almacén de Suministros",p:35},
+  {n:"Ventilación / Taller",p:10},
+  {n:"Baño / Taquillas",p:5}
+]},
+{id:"kafe",name:"Kafe Dostoyevsky",tag:"ranked",zones:[
+  {n:"Salón de Cócteles / Bar",p:45},
+  {n:"Cocina / Cuarto de Servicio",p:40},
+  {n:"Chimenea / Sala de Lectura",p:10},
+  {n:"Exposición Minera / Bar de la Mina",p:5}
+]},
+{id:"chalet",name:"Chalet",tag:"ranked",zones:[
+  {n:"Garaje de Motos de Nieve / Almacén",p:45},
+  {n:"Bar / Sala de Juegos",p:40},
+  {n:"Dormitorio Principal / Despacho",p:10},
+  {n:"Comedor / Cocina",p:5}
+]},
+{id:"club",name:"Club",tag:"ranked",zones:[
+  {n:"Armería / Iglesia",p:50},
+  {n:"CCTV / Sala del Dinero",p:35},
+  {n:"Gimnasio / Dormitorio Principal",p:10},
+  {n:"Bar / Almacén",p:5}
+]},
+{id:"banco",name:"Banco",tag:"ranked",zones:[
+  {n:"Cámara Acorazada / CCTV",p:45},
+  {n:"Archivos / Despacho del Director",p:35},
+  {n:"Sala de Personal / Despacho Abierto",p:15},
+  {n:"Cajeros / Sala de Espera",p:5}
+]},
+{id:"estadio_b",name:"Estadio Bravo",tag:"ranked",zones:[
+  {n:"Armería / Archivos",p:45},
+  {n:"Penthouse / VIP",p:35},
+  {n:"Aduanas / Sala de Suministros",p:15},
+  {n:"Billar / Cachimba",p:5}
+]},
+{id:"estadio_a",name:"Estadio Alfa",tag:"ranked",zones:[
+  {n:"Dormitorio / Aviador",p:45},
+  {n:"Lavandería / Suministros",p:35},
+  {n:"Comedor / Cocina",p:15},
+  {n:"Sala de Niños / Dormitorio Principal",p:5}
+]},
+{id:"guarida",name:"Guarida",tag:"ranked",zones:[
+  {n:"Laboratorio / Armería",p:45},
+  {n:"Litera / Oficina de Seguridad",p:35},
+  {n:"Despacho / Sala de Guerra",p:15},
+  {n:"Carga / Descarga",p:5}
+]},
+{id:"nighthaven",name:"Laboratorios Nighthaven",tag:"ranked",zones:[
+  {n:"Servidores / Sala de Control",p:50},
+  {n:"Ensamblaje / I+D",p:35},
+  {n:"Cocina / Cafetería",p:10},
+  {n:"Almacén / Carga",p:5}
+]},
+{id:"cqb",name:"Combate Cercano",tag:"dm",zones:null},
+{id:"emerald",name:"Praderas Esmeralda",tag:"ranked",zones:[
+  {n:"Galería / Sala de Reuniones",p:45},
+  {n:"Despacho del Director / Privado",p:35},
+  {n:"Cocina / Comedor",p:15},
+  {n:"Bar / Sala de Estar",p:5}
+]},
+{id:"litoral",name:"Litoral",tag:"ranked",zones:[
+  {n:"Billar / Cachimba",p:50},
+  {n:"Ático / Teatro",p:35},
+  {n:"Cocina / Cuarto de Servicio",p:10},
+  {n:"Bar Azul / Amanecer",p:5}
+]},
+{id:"consulado",name:"Consulado",tag:"ranked",zones:[
+  {n:"Garaje / Cafetería",p:45},
+  {n:"Despacho del Cónsul / Sala de Reuniones",p:40},
+  {n:"Archivos / Sala de Servidores",p:10},
+  {n:"Piano / Sala de Espera",p:5}
+]},
+{id:"favela",name:"Favela",tag:"ranked",zones:[
+  {n:"Moneda / Almacén",p:45},
+  {n:"Empaquetado / Laboratorio",p:35},
+  {n:"Habitación de la Tía / Sala de Estar",p:15},
+  {n:"Sala de Control / Oficina",p:5}
+]},
+{id:"fortaleza",name:"Fortaleza",tag:"ranked",zones:[
+  {n:"Despacho del Comandante / Dormitorio",p:45},
+  {n:"Sala de Estar / Cuarto de los Niños",p:35},
+  {n:"Comedor / Sala de Juego",p:15},
+  {n:"Cocina / Cafetería",p:5}
+]},
+{id:"hereford",name:"Base Hereford",tag:"ranked",zones:[
+  {n:"Fardos / Sala de Tractores",p:45},
+  {n:"Habitación Principal / Cuarto de Niños",p:35},
+  {n:"Comedor / Cocina",p:15},
+  {n:"Sala de Máquinas / Bodega",p:5}
+]},
+{id:"casa",name:"Casa",tag:"ranked",zones:[
+  {n:"Dormitorio Principal / Vestidor",p:45},
+  {n:"Sala de Niños / Cuarto de Juegos",p:35},
+  {n:"Garaje / Gimnasio",p:15},
+  {n:"Sala de Música / Sala de TV",p:5}
+]},
+{id:"kanal",name:"Kanal",tag:"ranked",zones:[
+  {n:"Sala del Radar / Servidores",p:50},
+  {n:"Sala de Mapas / Sala de Seguridad",p:35},
+  {n:"Suministros / Kayaks",p:10},
+  {n:"Guardia Costera / Sala de Estar",p:5}
+]},
+{id:"oregon",name:"Oregon",tag:"ranked",zones:[
+  {n:"Lavandería / Suministros",p:50},
+  {n:"Dormitorios Infantiles / Dormitorios",p:35},
+  {n:"Comedor / Cocina",p:10},
+  {n:"Torre de Reunión / Cocina",p:5}
+]},
+{id:"outback",name:"Outback",tag:"ranked",zones:[
+  {n:"Lavandería / Sala de Juegos",p:45},
+  {n:"Dormitorio / Sala de Estar",p:35},
+  {n:"Restaurante / Cocina",p:15},
+  {n:"Taller / Compresor",p:5}
+]},
+{id:"avion",name:"Avión Presidencial",tag:"ranked",zones:[
+  {n:"Sala de Reuniones / Despacho Ejecutivo",p:45},
+  {n:"Dormitorio del Presidente / Sala de Personal",p:35},
+  {n:"Cocina / Bodega",p:15},
+  {n:"Equipaje / Área de Carga",p:5}
+]},
+{id:"rascacielos",name:"Rascacielos",tag:"ranked",zones:[
+  {n:"Salón de Té / Sala de Karaoke",p:50},
+  {n:"Despacho / Exposición",p:35},
+  {n:"Barbacoa / Cocina",p:10},
+  {n:"Dormitorio / Baño",p:5}
+]},
+{id:"themepark",name:"Theme Park",tag:"ranked",zones:[
+  {n:"Armería / Sala del Trono",p:50},
+  {n:"Guardería / Literas",p:35},
+  {n:"Laboratorio / Almacén",p:10},
+  {n:"Oficina / Sala de Control",p:5}
+]},
+{id:"torre",name:"Torre",tag:"ranked",zones:[
+  {n:"Sala de Estar / Observatorio",p:45},
+  {n:"Sala de Té / Bar",p:35},
+  {n:"Restaurante / Galería de Arte",p:15},
+  {n:"Exposiciones / Multimedia",p:5}
+]},
+{id:"villa",name:"Villa",tag:"ranked",zones:[
+  {n:"Aviador / Sala de Juegos",p:50},
+  {n:"Trofeos / Estatuas",p:35},
+  {n:"Cocina / Comedor",p:10},
+  {n:"Bodega / Sala de Estar",p:5}
+]},
+{id:"yate",name:"Yate",tag:"ranked",zones:[
+  {n:"Sala de Motores",p:45},
+  {n:"Casino / Póquer",p:35},
+  {n:"Mapas / Sonar",p:15},
+  {n:"Cafetería / Dormitorios",p:5}
+]}
+];
+
+/* Persist zone edits in localStorage */
+function loadMaps(){
+  const saved=localStorage.getItem('r6_zones');
+  if(!saved)return DEFAULT_MAPS.map(m=>({...m,zones:m.zones?m.zones.map(z=>({...z})):null}));
+  const edits=JSON.parse(saved);
+  return DEFAULT_MAPS.map(m=>{
+    if(!m.zones)return{...m};
+    const e=edits[m.id];
+    if(!e)return{...m,zones:m.zones.map(z=>({...z}))};
+    return{...m,zones:m.zones.map((z,i)=>({...z,n:e[i]||z.n}))};
+  });
+}
+function saveZoneEdit(mapId,zones){
+  const saved=JSON.parse(localStorage.getItem('r6_zones')||'{}');
+  saved[mapId]=zones.map(z=>z.n);
+  localStorage.setItem('r6_zones',JSON.stringify(saved));
+}
+let MAPS=loadMaps();
+
+const ATK_BANS=[
+{op:"Ace",rate:"~80%",rc:"chip-h",rank:"1",reason:"S.E.L.M.A. abre paredes reforzadas de forma autónoma y a distancia segura. AK-12 entre los mejores AR del juego. Nerf a 1-velocidad no redujo el ban."},
+{op:"Thatcher",rate:"Alta",rc:"chip-h",rank:"2",reason:"Granadas EMP destruyen gadgets de pared sin exposición. Counter directo de Bandit, Kaid y Maestro."},
+{op:"Jackal",rate:"Alta",rc:"chip-h",rank:"3",reason:"Niega el roaming al rastrear huellas y revelar posición en tiempo real."},
+{op:"Nomad",rate:"Alta",rc:"chip-m",rank:"4",reason:"Minas AirJab protegen flancos. Invalida el roaming reactivo defensor."},
+{op:"Iana",rate:"Media-Alta",rc:"chip-m",rank:"5",reason:"Gemini Replicator: 2 drones sin riesgo que revelan posiciones y gastan utilidad defensiva. ARX200 + EMP completan el kit."}
+];
+const DEF_BANS=[
+{op:"Mira",rate:"90%+",rc:"chip-h",rank:"1",reason:"Black Mirror en pared reforzada: información unidireccional permanente. Mayor ban rate del juego según Ubisoft oficial."},
+{op:"Azami",rate:"~47%",rc:"chip-h",rank:"2",reason:"Kiba Barriers crean coberturas donde no las hay. Altera las líneas de visión de todo el site."},
+{op:"Fenrir",rate:"Alta",rc:"chip-h",rank:"3",reason:"F-NATT Dread Mines niegan visión en puntos ciegos simultáneamente. Control de planta sin exposición."},
+{op:"Valkyrie",rate:"Media-Alta",rc:"chip-m",rank:"4",reason:"3 Black Eyes dan intel global durante toda la ronda. Fundamental en mapas grandes."},
+{op:"Solis",rate:"Media",rc:"chip-m",rank:"5",reason:"SPEC-IO rastrea gadgets atacantes activos. Niega aperturas de pared y expone drones en tiempo real."}
+];
+
+const OPERATORS=[
+{name:"Sledge",side:"ATK",speed:2,abilityName:"Maza de Brecha",abilityDesc:"Abre huecos en paredes y suelos blandos silenciosamente. Crea líneas de fuego sin alertar.",primary:{name:"L85A2",scope:"ACOG",barrel:"Compensador",grip:"Emp. Vertical",laser:"Sí"},altP:"M590A1 (escopeta)",secondary:{name:"SMG-11",scope:"Holográfica A",barrel:"Ocultafogonazos",grip:"—",laser:"Sí"},gadgets:["Granada Explosiva","Granada Cegadora"]},
+{name:"Thatcher",side:"ATK",speed:2,abilityName:"Granadas EMP",abilityDesc:"Destruyen gadgets electrónicos a través de paredes. Counter de Bandit, Kaid y Maestro.",primary:{name:"L85A2",scope:"Amplificada B",barrel:"Compensador",grip:"Emp. Vertical",laser:"Sí"},altP:"AR33 / PMR DMR",secondary:{name:"P11P",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Claymore"]},
+{name:"Ash",side:"ATK",speed:3,abilityName:"Redondo de Brecha",abilityDesc:"Lanzador de largo alcance. Destruye gadgets y barricadas sin exponer al operador.",primary:{name:"R4-C",scope:"Amplificada B / Holo A",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"G36C",secondary:{name:"5.7 USG",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Claymore","Carga de Brecha"]},
+{name:"Thermite",side:"ATK",speed:2,abilityName:"Carga Exotérmica",abilityDesc:"Abre paredes reforzadas desde distancia segura. La brecha más limpia y fiable del juego.",primary:{name:"556XI",scope:"ACOG",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Opcional"},altP:"M1014 (escopeta)",secondary:{name:"M45 MEUSOC",scope:"—",barrel:"—",grip:"—",laser:"Sí"},gadgets:["Granada Cegadora"]},
+{name:"Twitch",side:"ATK",speed:2,abilityName:"Dron de Descarga",abilityDesc:"Dron eléctrico que destruye gadgets sin alertar. Invaluable para limpiar el site antes del push.",primary:{name:"417 DMR",scope:"Amplificada",barrel:"Freno de Boca",grip:"Emp. Horizontal",laser:"No"},altP:"F2",secondary:{name:"P9",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Claymore"]},
+{name:"Montagne",side:"ATK",speed:1,abilityName:"Escudo Extensible",abilityDesc:"Escudo balístico de cuerpo completo. Fuente de presión inagotable en pasillos.",primary:{name:"LER Extensible (Escudo)",scope:"—",barrel:"—",grip:"—",laser:"—"},altP:"—",secondary:{name:"P9",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Granada de Humo","Carga de Brecha Dura"]},
+{name:"Glaz",side:"ATK",speed:3,abilityName:"Mira Termotectónica",abilityDesc:"Revela siluetas a través del humo. Extremadamente peligroso con granadas de humo.",primary:{name:"OTs-03",scope:"Reflex B / Hierro",barrel:"Freno de Boca",grip:"Emp. Horizontal",laser:"No"},altP:"—",secondary:{name:"Bearing 9 / GONNE-6",scope:"Holográfica A",barrel:"Ocultafogonazos",grip:"—",laser:"Sí"},gadgets:["Granada de Humo"]},
+{name:"Fuze",side:"ATK",speed:1,abilityName:"Clúster de Carga",abilityDesc:"Lanza múltiples explosivos al otro lado de paredes. Devastador contra gadgets y posiciones estáticas.",primary:{name:"AK-12",scope:"Amplificada B",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Opcional"},altP:"6P41 LMG",secondary:{name:"GSH-18",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Carga de Brecha Dura","Granada de Humo"]},
+{name:"Blitz",side:"ATK",speed:2,abilityName:"Escudo Estroboscópico",abilityDesc:"Escudo con flash integrado. Extremadamente peligroso en pasillos y entradas angostas.",primary:{name:"G52 (Escudo Flash)",scope:"—",barrel:"—",grip:"—",laser:"—"},altP:"—",secondary:{name:"P12",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Granada de Humo"]},
+{name:"IQ",side:"ATK",speed:3,abilityName:"Detector Electrónico",abilityDesc:"Detecta y revela gadgets electrónicos defensivos a través de paredes.",primary:{name:"G8A1",scope:"ACOG",barrel:"Compensador",grip:"Emp. Vertical",laser:"Sí"},altP:"552 Commando",secondary:{name:"P12",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Granada Explosiva"]},
+{name:"Buck",side:"ATK",speed:2,abilityName:"Skeleton Key",abilityDesc:"Escopeta adosada que abre suelos y paredes blandas al instante. Excelente para juego vertical.",primary:{name:"C8-SFW",scope:"Holográfica A",barrel:"Ocultafogonazos",grip:"—",laser:"Sí"},altP:"CAMRS DMR",secondary:{name:"Mk1 9mm",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Granada Cegadora","Claymore"]},
+{name:"Blackbeard",side:"ATK",speed:2,abilityName:"Escudo de Rifle",abilityDesc:"Escudo en el arma que absorbe primeros impactos. Permite asomarse con mayor seguridad.",primary:{name:"MK17 CQB",scope:"Hierro",barrel:"Compensador",grip:"Emp. Horizontal",laser:"Sí"},altP:"SR-25 DMR",secondary:{name:"D-50",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Granada Explosiva"]},
+{name:"Capitão",side:"ATK",speed:3,abilityName:"Ballesta Táctica",abilityDesc:"Dardos de fuego (niega área) o humo (cobertura de planta). Utilidad completa en un gadget.",primary:{name:"M249 LMG",scope:"Amplificada",barrel:"Compensador",grip:"Emp. Vertical",laser:"Sí"},altP:"PARA-308 DMR",secondary:{name:"GONNE-6",scope:"—",barrel:"—",grip:"—",laser:"—"},gadgets:["Granada EMP de Impacto","Granada Cegadora"]},
+{name:"Hibana",side:"ATK",speed:3,abilityName:"X-KAIROS",abilityDesc:"Pellets explosivas en paredes reforzadas que abren de forma remota a distancia segura.",primary:{name:"Type-89",scope:"Amplificada B",barrel:"Compensador",grip:"Emp. Vertical",laser:"Sí"},altP:"Supernova (escopeta)",secondary:{name:"Bearing 9",scope:"Holográfica A",barrel:"Ocultafogonazos",grip:"—",laser:"Sí"},gadgets:["Granada Aturdidora","Carga de Brecha"]},
+{name:"Jackal",side:"ATK",speed:2,abilityName:"Eyenox",abilityDesc:"Escanea huellas de defensores para rastrear su posición en tiempo real. Elimina el roaming.",primary:{name:"C7E",scope:"Amplificada",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"PDW9",secondary:{name:"ITA12S (escopeta)",scope:"—",barrel:"—",grip:"—",laser:"Sí"},gadgets:["Granada de Humo","Claymore"]},
+{name:"Ying",side:"ATK",speed:2,abilityName:"Candela",abilityDesc:"Lanza múltiples cegadoras en cadena al detonar. Ejecuciones en site casi imparables.",primary:{name:"T-95 LSW",scope:"ACOG / Holográfica A",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"SPAS-12 (escopeta)",secondary:{name:"Q-929",scope:"—",barrel:"Ocultafogonazos",grip:"—",laser:"Sí"},gadgets:["Granada de Humo"]},
+{name:"Zofia",side:"ATK",speed:2,abilityName:"Lanzador KS79 Lifeline",abilityDesc:"Proyectiles de concusión y EMP. Kit completo de utilidad en un solo operador.",primary:{name:"M762",scope:"Amplificada B / Holo A",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"LMG-E",secondary:{name:"RG15",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Carga de Brecha Dura"]},
+{name:"Dokkaebi",side:"ATK",speed:2,abilityName:"Jegeo Payload",abilityDesc:"Llama al teléfono de un defensor y lo sobrecalienta: si no lo atiende, explota y lo revela. Reworkeada Y11S2.",primary:{name:"XK23",scope:"Amplificada B",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"SMG-12",secondary:{name:"SMG-12",scope:"Holográfica A",barrel:"—",grip:"Emp. Vertical",laser:"Sí"},gadgets:["Granada Aturdidora","Granada EMP de Impacto"]},
+{name:"Lion",side:"ATK",speed:2,abilityName:"EE-ONE-D",abilityDesc:"Escáner global: los defensores que se muevan son marcados con silueta visible para todo el equipo.",primary:{name:"417 DMR",scope:"Amplificada",barrel:"Freno de Boca",grip:"Emp. Horizontal",laser:"No"},altP:"V308",secondary:{name:"P9",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Granada Explosiva","Granada Cegadora"]},
+{name:"Finka",side:"ATK",speed:2,abilityName:"Adrenal Surge",abilityDesc:"Boost de adrenalina para todo el equipo: HP, velocidad de manejo y resistencia al flash. Revive tumbados.",primary:{name:"6P41 LMG",scope:"Amplificada B",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"SPEAR .308",secondary:{name:"GSH-18",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"—"},gadgets:["Granada Explosiva"]},
+{name:"Maverick",side:"ATK",speed:3,abilityName:"Antorcha de Brecha",abilityDesc:"Quema paredes reforzadas de forma silenciosa. Countera electro-negación sin EMP.",primary:{name:"M4",scope:"Amplificada B",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"AR-15.50 DMR",secondary:{name:"1911 TACOPS",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Granada Explosiva","Granada Cegadora"]},
+{name:"Nomad",side:"ATK",speed:2,abilityName:"AirJab",abilityDesc:"Minas de proximidad en puertas y pasillos. Niegan flancos y alertan de movimientos.",primary:{name:"AK-74M",scope:"Amplificada B",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"ARX200",secondary:{name:"PRB92",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Granada Cegadora"]},
+{name:"Gridlock",side:"ATK",speed:1,abilityName:"TRAX Stingers",abilityDesc:"Red de pinches antipersonales que ralentizan gravemente a los defensores.",primary:{name:"F90",scope:"ACOG",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"No"},altP:"M249 SAW LMG",secondary:{name:"Super Shorty",scope:"—",barrel:"—",grip:"—",laser:"—"},gadgets:["Granada Explosiva","Granada EMP de Impacto"]},
+{name:"Nøkk",side:"ATK",speed:2,abilityName:"HEL Presence Reduction",abilityDesc:"Invisible para cámaras y gadgets electrónicos. Roaming sin ser detectada.",primary:{name:"FMG-9",scope:"Holográfica A",barrel:"Ocultafogonazos",grip:"—",laser:"No"},altP:"SIX12 SD",secondary:{name:"5.7 USG",scope:"—",barrel:"Supresor",grip:"—",laser:"Sí"},gadgets:["Granada Explosiva"]},
+{name:"Amaru",side:"ATK",speed:3,abilityName:"Gancho Garra",abilityDesc:"Gancho que permite ascender a ventanas/escotillas desde el exterior. Entradas inesperadas.",primary:{name:"G8A1",scope:"Holográfica A",barrel:"Supresor",grip:"Emp. Vertical",laser:"Sí"},altP:"Supernova (escopeta)",secondary:{name:"SMG-11 / ITA12S",scope:"Holográfica A",barrel:"Ocultafogonazos",grip:"—",laser:"Sí"},gadgets:["Granada Aturdidora"]},
+{name:"Kali",side:"ATK",speed:2,abilityName:"Lanza LV Lance",abilityDesc:"Proyectiles que atraviesan paredes y suelos destruyendo gadgets en la superficie opuesta.",primary:{name:"CSRX 300",scope:"Mira 12x Francotirador",barrel:"—",grip:"—",laser:"—"},altP:"—",secondary:{name:"SPSMG9",scope:"Reflex C",barrel:"Ocultafogonazos",grip:"—",laser:"Sí"},gadgets:["Claymore","Carga de Brecha Dura"]},
+{name:"Iana",side:"ATK",speed:2,abilityName:"Replicador Gemini",abilityDesc:"Holograma controlable idéntico. Reconocimiento seguro y gasto de utilidad defensiva.",primary:{name:"ARX200",scope:"ACOG",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"G36C",secondary:{name:"GONNE-6",scope:"—",barrel:"—",grip:"—",laser:"—"},gadgets:["Granada EMP de Impacto","Granada de Humo"]},
+{name:"Ace",side:"ATK",speed:1,abilityName:"S.E.L.M.A. Aqua Breacher",abilityDesc:"Dispositivo autónomo que abre paredes reforzadas por etapas desde distancia segura.",primary:{name:"AK-12",scope:"ACOG",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"M1014 (escopeta)",secondary:{name:"P9",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Granada Cegadora","Claymore"]},
+{name:"Zero",side:"ATK",speed:2,abilityName:"Cámara Argus",abilityDesc:"Dardos que se adhieren a superficies: dan visión e inutilizan el gadget al activarse.",primary:{name:"SC3000K",scope:"ACOG",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"MP7",secondary:{name:"GONNE-6",scope:"—",barrel:"—",grip:"—",laser:"—"},gadgets:["Claymore","Carga de Brecha Dura"]},
+{name:"Flores",side:"ATK",speed:2,abilityName:"Dron RCE-Ratero",abilityDesc:"Dron explosivo con retardo. Destruye gadgets y elimina defensores desprevenidos.",primary:{name:"SR-25 DMR",scope:"ACOG",barrel:"Freno de Boca",grip:"Emp. Horizontal",laser:"No"},altP:"AR33",secondary:{name:"GSH-18",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Granada Cegadora"]},
+{name:"Osa",side:"ATK",speed:1,abilityName:"Escudo Talon-8",abilityDesc:"Escudo de cristal balístico desplegable en ventanas o puertas. Cobertura sin bloquear visión.",primary:{name:"PDW9",scope:"ACOG",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"556XI",secondary:{name:"PMM",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Granada Explosiva","Granada EMP de Impacto"]},
+{name:"Sens",side:"ATK",speed:2,abilityName:"Proyector R.O.U.",abilityDesc:"Pared de luz continua. Cobertura de planta bloqueando líneas de visión defensivas.",primary:{name:"417 DMR",scope:"ACOG",barrel:"Freno de Boca",grip:"Emp. Horizontal",laser:"Sí"},altP:"POF-9",secondary:{name:"P226",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Granada Explosiva"]},
+{name:"Grim",side:"ATK",speed:3,abilityName:"Kawan Hive Launcher",abilityDesc:"Micro-drones que revelan al defensor que entre en la zona. Fuerza el movimiento o la revelación.",primary:{name:"552 Commando",scope:"ACOG",barrel:"Compensador",grip:"Emp. Vertical",laser:"Sí"},altP:"SG-CQB (escopeta)",secondary:{name:"P229",scope:"—",barrel:"—",grip:"—",laser:"Sí"},gadgets:["Granada EMP de Impacto","Carga de Brecha Dura"]},
+{name:"Brava",side:"ATK",speed:3,abilityName:"Dron Kludge",abilityDesc:"Hackea gadgets defensivos convirtiéndolos en aliados temporales. Counter de Bandit, Kapkan, Maestro.",primary:{name:"CAMRS DMR",scope:"ACOG",barrel:"Freno de Boca",grip:"Emp. Horizontal",laser:"Sí"},altP:"PARA-308",secondary:{name:"BPSC9",scope:"Holográfica A",barrel:"Ocultafogonazos",grip:"—",laser:"Sí"},gadgets:["Claymore","Granada de Humo"]},
+{name:"Ram",side:"ATK",speed:1,abilityName:"BU-GI Auto Breacher",abilityDesc:"Derriba puertas, paredes blandas y suelos automáticamente y en continuidad.",primary:{name:"R4-C",scope:"ACOG / Holográfica A",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"SG-CQB (escopeta)",secondary:{name:"ITA12S",scope:"—",barrel:"—",grip:"—",laser:"Sí"},gadgets:["Granada Cegadora"]},
+{name:"Deimos",side:"ATK",speed:2,abilityName:"DeathMARK Tracker",abilityDesc:"Marca a un defensor: todo el equipo ve su posición en tiempo real. Elimina la ventaja de posición.",primary:{name:"AK-74M",scope:"Amplificada B",barrel:"Ocultafogonazos",grip:"Emp. Horizontal",laser:"Sí"},altP:"M590A1 (escopeta)",secondary:{name:"Revólver .44",scope:"—",barrel:"—",grip:"—",laser:"Sí"},gadgets:["Granada Explosiva"]},
+{name:"Striker",side:"ATK",speed:2,abilityName:"Operador Genérico (ATK)",abilityDesc:"Sin gadget especial. Total libertad de loadout y adaptación a cualquier situación.",primary:{name:"M4",scope:"Amplificada",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"SR-25 DMR",secondary:{name:"Escopeta Secundaria",scope:"—",barrel:"—",grip:"—",laser:"—"},gadgets:["Granada Explosiva / Cegadora","Claymore / Carga Brecha"]},
+{name:"Rauora",side:"ATK",speed:2,abilityName:"Escudo de Cristal",abilityDesc:"Paneles de cristal balístico semitransparentes para cobertura durante el avance y la planta.",primary:{name:"417 DMR",scope:"ACOG",barrel:"Freno de Boca",grip:"Emp. Horizontal",laser:"Sí"},altP:"SPEAR .308",secondary:{name:"Reaper",scope:"—",barrel:"Ocultafogonazos",grip:"—",laser:"Sí"},gadgets:["Granada de Humo"]},
+{name:"Solid Snake",side:"ATK",speed:3,abilityName:"Soliton Radar Mk. III",abilityDesc:"Detecta y revela siluetas de enemigos a través de paredes. OSP Pouch saquea gadgets de eliminados. Y11S1.",primary:{name:"XK23",scope:"Amplificada B",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"RANK Carbine",secondary:{name:"GONNE-6",scope:"—",barrel:"—",grip:"—",laser:"—"},gadgets:["Granada EMP de Impacto","Granada de Humo"]},
+{name:"Smoke",side:"DEF",speed:2,abilityName:"Gas Remoto",abilityDesc:"3 canisters de gas tóxico activables remotamente. Counter definitivo contra late-pushes y plantas.",primary:{name:"M590A1",scope:"Holográfica A",barrel:"—",grip:"Emp. Vertical",laser:"Sí"},altP:"FMG-9",secondary:{name:"SMG-11",scope:"Holográfica A",barrel:"Ocultafogonazos",grip:"—",laser:"Sí"},gadgets:["Nitrocélula (C4)"]},
+{name:"Mute",side:"DEF",speed:2,abilityName:"Disruptor de Señal",abilityDesc:"Jammers que bloquean drones, gadgets electrónicos y refuerzos remotos.",primary:{name:"MP5K",scope:"Holográfica A",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"M590A1 (escopeta)",secondary:{name:"SMG-11",scope:"Holográfica A",barrel:"Ocultafogonazos",grip:"—",laser:"Sí"},gadgets:["Nitrocélula (C4)"]},
+{name:"Castle",side:"DEF",speed:2,abilityName:"Panel Blindado",abilityDesc:"Barreras de polímero balístico en ventanas y puertas. Resisten más que barricadas normales.",primary:{name:"UMP45",scope:"Holográfica A",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"M1014 (escopeta)",secondary:{name:"Super Shorty",scope:"—",barrel:"—",grip:"—",laser:"—"},gadgets:["Granada de Impacto"]},
+{name:"Pulse",side:"DEF",speed:3,abilityName:"Sensor de Latidos",abilityDesc:"Detecta atacantes a través de paredes por latido cardíaco. Información de alto valor.",primary:{name:"UMP45",scope:"Holográfica A",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"Supernova (escopeta)",secondary:{name:"M45 MEUSOC",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Nitrocélula (C4)"]},
+{name:"Doc",side:"DEF",speed:1,abilityName:"Pistola Stim",abilityDesc:"Cura o potencia HP. Puede rescatar compañeros y supercargarse por encima del máximo.",primary:{name:"MP5",scope:"ACOG",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"P90",secondary:{name:"LFP586",scope:"—",barrel:"—",grip:"—",laser:"Sí"},gadgets:["Granada de Impacto","Escudo Desplegable"]},
+{name:"Rook",side:"DEF",speed:1,abilityName:"Mochila de Armadura",abilityDesc:"Despliega armaduras extra al inicio de la ronda para todo el equipo.",primary:{name:"MP5",scope:"ACOG",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"P90",secondary:{name:"LFP586",scope:"—",barrel:"—",grip:"—",laser:"Sí"},gadgets:["Granada de Impacto","Escudo Desplegable"]},
+{name:"Jäger",side:"DEF",speed:3,abilityName:"Active Defense System (ADS)",abilityDesc:"Torreta magnética que intercepta automáticamente granadas y explosivos. Countera Fuze, Zofia y Gridlock.",primary:{name:"416-C Carbine",scope:"Holográfica A",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"M870 (escopeta)",secondary:{name:"P12",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Escudo Desplegable","Alambre de Espino"]},
+{name:"Bandit",side:"DEF",speed:3,abilityName:"Shock Wire",abilityDesc:"Electrifica paredes reforzadas y alambres. Niega la brecha de Thermite e Hibana.",primary:{name:"MP7",scope:"Holográfica A",barrel:"Ocultafogonazos",grip:"—",laser:"Sí"},altP:"M870 (escopeta)",secondary:{name:"Keratos.40",scope:"—",barrel:"—",grip:"—",laser:"Sí"},gadgets:["Alambre de Espino","Nitrocélula (C4)"]},
+{name:"Frost",side:"DEF",speed:2,abilityName:"Welcome Mat",abilityDesc:"Trampas de oso que eliminan instantáneamente al activarse en ventanas y entradas.",primary:{name:"9mm C1",scope:"Holográfica A",barrel:"Cañón Ampliado",grip:"Emp. Horizontal",laser:"Opcional"},altP:"Super 90 (escopeta)",secondary:{name:"Mk1 9mm",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Alambre de Espino","Escudo Desplegable"]},
+{name:"Valkyrie",side:"DEF",speed:2,abilityName:"Black Eye",abilityDesc:"3 microcámaras ocultables en cualquier superficie. Intel global para todo el equipo. Ban 90%+.",primary:{name:"MPX",scope:"Holográfica A",barrel:"Cañón Ampliado",grip:"Emp. Horizontal",laser:"Sí"},altP:"SPAS-12 (escopeta)",secondary:{name:"Keratos.40",scope:"—",barrel:"—",grip:"—",laser:"Sí"},gadgets:["Nitrocélula (C4)"]},
+{name:"Caveira",side:"DEF",speed:3,abilityName:"Silent Step + Interrogación",abilityDesc:"Pasos silenciosos para roaming. Interrogar a un tumbado revela la posición de todo su equipo.",primary:{name:"M12",scope:"Holográfica A",barrel:"Supresor",grip:"—",laser:"No"},altP:"SPAS-15 (escopeta)",secondary:{name:"Luison (pistola especial)",scope:"—",barrel:"Supresor",grip:"—",laser:"No"},gadgets:["Granada de Impacto","Nitrocélula (C4)"]},
+{name:"Echo",side:"DEF",speed:1,abilityName:"Dron Yokai",abilityDesc:"Dron de techo con ondas sónicas: aturde atacantes e interrumpe plantaciones. Indestructible al anclar.",primary:{name:"MP5SD",scope:"Holográfica A",barrel:"Supresor integrado",grip:"Emp. Vertical",laser:"Sí"},altP:"Supernova (escopeta)",secondary:{name:"P229",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Nitrocélula (C4)","Granada de Impacto"]},
+{name:"Vigil",side:"DEF",speed:3,abilityName:"ERC-7",abilityDesc:"Se elimina temporalmente del feed de drones atacantes. Flancos y roaming completamente invisibles.",primary:{name:"K1A",scope:"Holográfica A",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"BOSG12.2 (escopeta)",secondary:{name:"C75 Auto",scope:"—",barrel:"Supresor",grip:"—",laser:"Sí"},gadgets:["Nitrocélula (C4)"]},
+{name:"Lesion",side:"DEF",speed:2,abilityName:"Gu Mine",abilityDesc:"8 agujas envenenadas invisibles. Dañan, ralentizan y revelan la posición al pisar.",primary:{name:"T-5 SMG",scope:"Holográfica A",barrel:"Compensador",grip:"Emp. Vertical",laser:"Sí"},altP:"SIX12 SD",secondary:{name:"Q-929",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Granada de Impacto"]},
+{name:"Ela",side:"DEF",speed:3,abilityName:"Grzmot Mine",abilityDesc:"Minas de concusión que aturden y marean. Colocables en suelos, paredes y techos.",primary:{name:"Scorpion EVO 3 A1",scope:"Holográfica B",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"FO-12 (escopeta)",secondary:{name:"RG15",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Granada de Impacto"]},
+{name:"Maestro",side:"DEF",speed:1,abilityName:"Evil Eye",abilityDesc:"Torreta con visión + disparo remoto desde puntos ciegos. Resistente a pistola.",primary:{name:"ALDA 5.56 LMG",scope:"ACOG",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"ACS12 (escopeta)",secondary:{name:"Bailiff 410",scope:"—",barrel:"—",grip:"—",laser:"—"},gadgets:["Alambre de Espino","Granada de Impacto"]},
+{name:"Alibi",side:"DEF",speed:3,abilityName:"Prisma",abilityDesc:"Hologramas idénticos que delatan a los atacantes que los disparan.",primary:{name:"Mx4 Storm",scope:"Holográfica A",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"ACS12 (escopeta)",secondary:{name:"Keratos.40",scope:"—",barrel:"—",grip:"—",laser:"Sí"},gadgets:["Granada de Impacto"]},
+{name:"Mozzie",side:"DEF",speed:3,abilityName:"Pest",abilityDesc:"Drones que capturan los drones atacantes convirtiéndolos en propiedad defensora.",primary:{name:"Commando 9",scope:"Holográfica A",barrel:"Ocultafogonazos",grip:"Emp. Horizontal",laser:"Opcional"},altP:"P10 RONI",secondary:{name:"SDP 9mm",scope:"—",barrel:"Supresor",grip:"—",laser:"Sí"},gadgets:["Alambre de Espino","Nitrocélula (C4)"]},
+{name:"Warden",side:"DEF",speed:2,abilityName:"Glance Smart Glasses",abilityDesc:"Inmune al flash y ve a través del humo al activar. Counter de Ying, Glaz y Sens.",primary:{name:"MPX",scope:"Holográfica A",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"M590A1 (escopeta)",secondary:{name:"P-10C",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Escudo Desplegable","Nitrocélula (C4)"]},
+{name:"Kaid",side:"DEF",speed:1,abilityName:"Rtila Cell",abilityDesc:"Células eléctricas que electrifican paredes y alambres. Igual que Bandit pero más versátil.",primary:{name:"AUG A3",scope:"ACOG",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"TCSG12",secondary:{name:"SPSMG9",scope:"—",barrel:"Ocultafogonazos",grip:"—",laser:"Sí"},gadgets:["Nitrocélula (C4)","Alambre de Espino"]},
+{name:"Goyo",side:"DEF",speed:2,abilityName:"Volcan Shield",abilityDesc:"Escudo con C4 integrado. Al destruirlo crea una barrera de fuego que niega el área.",primary:{name:"Vector .45 ACP",scope:"ACOG / Holográfica A",barrel:"Compensador",grip:"Emp. Vertical",laser:"Sí"},altP:"TCSG12 (escopeta)",secondary:{name:"P229",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Nitrocélula (C4)","Escudo Desplegable"]},
+{name:"Kapkan",side:"DEF",speed:2,abilityName:"EDD (Negación de Entrada)",abilityDesc:"5 trampas explosivas en marcos de puertas y ventanas. 60 de daño al activarse.",primary:{name:"9x19VSN",scope:"ACOG / Holográfica A",barrel:"Compensador",grip:"Emp. Vertical",laser:"Sí"},altP:"SASG-12 (escopeta)",secondary:{name:"PMM",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Granada de Impacto"]},
+{name:"Thorn",side:"DEF",speed:2,abilityName:"Razorbloom Shell",abilityDesc:"Proyectil de proximidad con retardo. Devastador en puntos de planta y pasillos.",primary:{name:"UZK50GI",scope:"Holográfica A",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"M870 (escopeta)",secondary:{name:"C75 Auto",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Alambre de Espino","Nitrocélula (C4)"]},
+{name:"Azami",side:"DEF",speed:3,abilityName:"Kiba Barrier",abilityDesc:"Kunais que se expanden en escudos de hormigón. Crea coberturas nuevas y altera líneas de visión. Ban ~47%.",primary:{name:"9x19VSN",scope:"ACOG / Holográfica A",barrel:"Compensador",grip:"Emp. Vertical",laser:"Sí"},altP:"ACS12 (escopeta)",secondary:{name:"D-50",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Nitrocélula (C4)","Granada de Impacto"]},
+{name:"Oryx",side:"DEF",speed:2,abilityName:"Ramah Dash",abilityDesc:"Embestida que atraviesa paredes blandas y lanza atacantes. También escala escotillas.",primary:{name:"T-5 SMG",scope:"Holográfica A",barrel:"Compensador",grip:"Emp. Vertical",laser:"Sí"},altP:"SPAS-12 (escopeta)",secondary:{name:"Bailiff 410",scope:"—",barrel:"—",grip:"—",laser:"—"},gadgets:["Granada de Impacto","Alambre de Espino"]},
+{name:"Melusi",side:"DEF",speed:1,abilityName:"Banshee Sonic Defense",abilityDesc:"Dispositivos sónicos que ralentizan gravemente a los atacantes. Silenciosos hasta activarse.",primary:{name:"MP5",scope:"ACOG",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"Super 90 (escopeta)",secondary:{name:"RG15",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Nitrocélula (C4)","Alambre de Espino"]},
+{name:"Aruni",side:"DEF",speed:1,abilityName:"Surya Gate",abilityDesc:"Portales láser en puertas y ventanas que dañan y destruyen gadgets que los crucen.",primary:{name:"P10 RONI",scope:"Holográfica A / ACOG",barrel:"Cañón Ampliado",grip:"Emp. en Ángulo",laser:"Sí"},altP:"MK 14 EBR DMR",secondary:{name:"Bailiff 410",scope:"—",barrel:"—",grip:"—",laser:"—"},gadgets:["Escudo Desplegable","Nitrocélula (C4)"]},
+{name:"Thunderbird",side:"DEF",speed:2,abilityName:"Kóna Station",abilityDesc:"Estaciones de cura automáticas con nanobots. Cura a defensores cercanos.",primary:{name:"Spear .308",scope:"ACOG",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"SPAS-15 (escopeta)",secondary:{name:"Bearing 9",scope:"Holográfica A",barrel:"Ocultafogonazos",grip:"—",laser:"Sí"},gadgets:["Nitrocélula (C4)","Granada de Impacto"]},
+{name:"Solis",side:"DEF",speed:2,abilityName:"SPEC-IO Electro-Sensor",abilityDesc:"Detecta y revela gadgets electrónicos activos a través de paredes. Rastrea drones y cargas.",primary:{name:"P90",scope:"Holográfica A",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"ITA12S (escopeta)",secondary:{name:"SMG-12",scope:"Holográfica A",barrel:"—",grip:"—",laser:"Sí"},gadgets:["Alambre de Espino","Nitrocélula (C4)"]},
+{name:"Tubarão",side:"DEF",speed:2,abilityName:"Zoto Canister",abilityDesc:"Canisters criogénicos que congelan gadgets atacantes y ralentizan operadores en el área.",primary:{name:"MPX",scope:"Holográfica A",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"TCSG12 (escopeta)",secondary:{name:"P12",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Alambre de Espino","Nitrocélula (C4)"]},
+{name:"Fenrir",side:"DEF",speed:2,abilityName:"F-NATT Dread Mine",abilityDesc:"Minas activables remotamente que crean oscuridad total. Atacantes pierden visibilidad.",primary:{name:"MP7",scope:"Holográfica A",barrel:"Ocultafogonazos",grip:"—",laser:"Sí"},altP:"SASG-12 (escopeta)",secondary:{name:"Bailiff 410",scope:"—",barrel:"—",grip:"—",laser:"—"},gadgets:["Alambre de Espino"]},
+{name:"Mira",side:"DEF",speed:1,abilityName:"Black Mirror",abilityDesc:"Ventana espejo unidireccional en paredes reforzadas. Ban rate 90%+ — la más baneada del juego.",primary:{name:"Vector .45 ACP",scope:"ACOG",barrel:"Compensador",grip:"Emp. Vertical",laser:"Sí"},altP:"ITA12S (escopeta)",secondary:{name:"USP40",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Nitrocélula (C4)","Granada de Impacto"]},
+{name:"Sentry",side:"DEF",speed:1,abilityName:"Torreta Autónoma",abilityDesc:"Operador base defensor. Torreta orientable que cubre ángulos sin exponer al defensor.",primary:{name:"LMG-E",scope:"ACOG",barrel:"Compensador",grip:"Emp. Vertical",laser:"Sí"},altP:"SMG-12",secondary:{name:"P9",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Alambre de Espino","Nitrocélula (C4)"]},
+{name:"Clash",side:"DEF",speed:1,abilityName:"Escudo CCE Eléctrico",abilityDesc:"Única defensora con escudo de cuerpo completo. Electrifica y ralentiza atacantes.",primary:{name:"CCE Shield (Eléctrico)",scope:"—",barrel:"—",grip:"—",laser:"—"},altP:"—",secondary:{name:"SPSMG9",scope:"—",barrel:"Ocultafogonazos",grip:"—",laser:"Sí"},gadgets:["Alambre de Espino","Nitrocélula (C4)"]},
+{name:"Denari",side:"DEF",speed:2,abilityName:"T.R.I.P. Connector",abilityDesc:"Rejillas de láser en corredores que penalizan el movimiento atacante. Y10S3.",primary:{name:"C8-SFW",scope:"Holográfica A",barrel:"Ocultafogonazos",grip:"Emp. Vertical",laser:"Sí"},altP:"SASG-12 (escopeta)",secondary:{name:"P12",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Alambre de Espino","Nitrocélula (C4)"]},
+{name:"Skopós",side:"DEF",speed:3,abilityName:"Escáner Lurker",abilityDesc:"Defensora reworkeada en Y11S1 como lurker 3-velocidad. Escáner que revela siluetas de atacantes.",primary:{name:"TCSG12",scope:"ACOG",barrel:"—",grip:"—",laser:"Sí"},altP:"MP5K",secondary:{name:"P229",scope:"—",barrel:"Freno de Boca",grip:"—",laser:"Sí"},gadgets:["Nitrocélula (C4)","Granada de Impacto"]}
+];
+
+const RULES=[
+{slot:"Mira — Con ACOG disponible",title:"ACOG (2.5x) como primera opción",desc:"Si el arma soporta ACOG es la elección por defecto. Gana duelos a distancia media sin exponerse."},
+{slot:"Mira — Sin ACOG",title:"Holográfica A como alternativa",desc:"Para rol roamer o CQB donde el tiempo de ADS importa más que la ventaja de alcance."},
+{slot:"Cañón — AR y LMG",title:"Ocultafogonazos",desc:"Elimina el flash visible al disparar. Imprescindible para anchor y support que no quieren revelar posición."},
+{slot:"Cañón — SMG con retroceso H",title:"Compensador",desc:"Reduce el desvío horizontal en SMG de alta cadencia. Mejora el control de spray en distancias medias."},
+{slot:"Cañón — DMR y pistola",title:"Freno de Boca",desc:"Reduce el kick entre disparos. Fundamental para DMR donde cada bala es decisiva."},
+{slot:"Cañón — Mejorar TTK",title:"Cañón Ampliado (situacional)",desc:"Aumenta velocidad del proyectil y rango. Solo cuando el ocultafogonazos no sea crítico."},
+{slot:"Empuñadura — Control general",title:"Empuñadura Vertical",desc:"Mitiga el retroceso vertical. Opción por defecto para support y anchor con fuego sostenido."},
+{slot:"Empuñadura — Velocidad ADS",title:"Empuñadura en Ángulo",desc:"Acelera la transición al apuntado. Clave para entry fraggers y roamers en esquinas."},
+{slot:"Láser",title:"Obligatorio para entry fraggers",desc:"Reduce el tiempo de ADS. Obligatorio para entry y roamers. Evitar si el rol exige discreción."}
+];
+const ROLES=[
+{name:"Entry Fragger",color:"var(--atk)",desc:"<strong>ACOG obligatorio</strong> para duelos de media distancia. <strong>Láser</strong> para reducir ADS al máximo. <strong>Emp. en Ángulo</strong> para salir rápido de coberturas."},
+{name:"Soporte / Utilidad",color:"#2E7DFF",desc:"<strong>Ocultafogonazos</strong> para no revelar posición. <strong>Emp. Vertical</strong> para retroceso sostenido. Sin láser si el rol no exige duelos rápidos."},
+{name:"Roamer (DEF)",color:"var(--green)",desc:"<strong>Holográfica A</strong> para reacciones CQB. <strong>Compensador</strong> en SMG de alta cadencia. <strong>Emp. en Ángulo</strong> para esquinas y flancos."},
+{name:"Anchor (DEF)",color:"var(--yellow)",desc:"<strong>ACOG</strong> si disponible para líneas largas. <strong>Ocultafogonazos</strong> para no delatar posición desde Black Mirror. <strong>Emp. Vertical</strong> para spray controlado."}
+];
+
+/* API */
+const API='https://api.r6data.com';
+let icons={};
+function loadCachedIcons(){
+  const ts=localStorage.getItem('r6_icons_ts');
+  if(!ts)return;
+  if(Date.now()-parseInt(ts)>86400000)return;
+  try{icons=JSON.parse(localStorage.getItem('r6_icons')||'{}');}catch(e){}
+}
+async function fetchIcons(key){
+  try{
+    const r=await fetch(API+'/api/operators',{headers:{'api-key':key}});
+    if(!r.ok)throw new Error(r.status);
+    const d=await r.json();
+    const ic={};
+    d.forEach(o=>{if(o.name&&o.icon_url)ic[o.name.toLowerCase()]=o.icon_url;});
+    localStorage.setItem('r6_icons',JSON.stringify(ic));
+    localStorage.setItem('r6_icons_ts',String(Date.now()));
+    return ic;
+  }catch(e){return null;}
+}
+async function fetchSeason(key){
+  try{
+    const r=await fetch(API+'/api/seasons?code=Y11S2',{headers:{'api-key':key}});
+    if(!r.ok)return null;
+    const d=await r.json();
+    return d&&d[0]?d[0]:null;
+  }catch(e){return null;}
+}
+function getIcon(n){return icons[n.toLowerCase()]||null;}
+function updateApiStatus(){
+  const key=localStorage.getItem('r6_api_key');
+  const el=document.getElementById('api-status');
+  if(!key){el.className='api-status as-idle';el.textContent='Sin configurar';return;}
+  if(Object.keys(icons).length>0){el.className='api-status as-ok';el.textContent=`Conectado · ${Object.keys(icons).length} íconos en caché`;}
+  else{el.className='api-status as-idle';el.textContent='API Key guardada — conectar para cargar íconos';}
+}
+
+/* RENDER MAPS */
+function renderMaps(q){
+  const g=document.getElementById('maps-grid');
+  const data=MAPS.filter(m=>!q||m.name.toLowerCase().includes(q.toLowerCase()));
+  g.innerHTML=data.map(m=>{
+    if(m.tag==='dm')return`<div class="map-card"><div class="map-card-top"><span class="map-name">${m.name}</span><span class="tag tag-dm">Deathmatch</span></div><p style="font-size:.82rem;color:var(--text3)">Exclusivo Deathmatch. Sin zonas de defensa.</p></div>`;
+    return`<div class="map-card">
+      <div class="map-card-top">
+        <span class="map-name">${m.name}${m.isNew?'<span class="tag tag-new" style="margin-left:6px">Nuevo</span>':''}</span>
+        <div style="display:flex;gap:.4rem;align-items:center">
+          <button class="map-edit-btn" data-id="${m.id}" title="Editar nombres de zona">✎</button>
+          <span class="tag tag-ranked">Ranked</span>
+        </div>
+      </div>
+      <div class="zones">
+        ${m.zones.map((z,i)=>{
+          const c=i===0?'z1':i===1?'z2':'';
+          return`<div class="zone-row">
+            <span class="zone-name ${c}">${z.n}</span>
+            <div class="zone-bar"><div class="zone-fill ${c}" style="width:${z.p}%"></div></div>
+            <span class="zone-pct ${c}">${z.p}%</span>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('');
+  document.querySelectorAll('.map-edit-btn').forEach(b=>b.addEventListener('click',e=>{
+    e.stopPropagation();openMapModal(b.dataset.id);
+  }));
+}
+
+/* MAP EDIT MODAL */
+let editingMapId=null;
+function openMapModal(id){
+  const m=MAPS.find(x=>x.id===id);
+  if(!m||!m.zones)return;
+  editingMapId=id;
+  document.getElementById('modal-map-name').textContent='Editar zonas — '+m.name;
+  document.getElementById('modal-zones').innerHTML=m.zones.map((z,i)=>`
+    <div class="zone-edit-row">
+      <input type="text" value="${z.n}" data-idx="${i}" placeholder="Nombre zona ${i+1}">
+      <input type="number" value="${z.p}" min="1" max="99" data-pct="${i}" placeholder="%">
+    </div>`).join('');
+  document.getElementById('map-modal').classList.add('show');
+}
+document.getElementById('modal-save').addEventListener('click',()=>{
+  if(!editingMapId)return;
+  const m=MAPS.find(x=>x.id===editingMapId);
+  document.querySelectorAll('#modal-zones .zone-edit-row').forEach((row,i)=>{
+    const name=row.querySelector('[data-idx]').value.trim();
+    const pct=parseInt(row.querySelector('[data-pct]').value)||m.zones[i].p;
+    m.zones[i].n=name||m.zones[i].n;
+    m.zones[i].p=pct;
+  });
+  saveZoneEdit(editingMapId,m.zones);
+  document.getElementById('map-modal').classList.remove('show');
+  renderMaps(document.getElementById('map-search').value);
+});
+document.getElementById('modal-cancel').addEventListener('click',()=>document.getElementById('map-modal').classList.remove('show'));
+
+/* RENDER BANS */
+function renderBans(){
+  const rc=r=>r==='1'?'bn-r1':r==='2'?'bn-r2':r==='3'?'bn-r3':'';
+  const mk=b=>`<div class="ban-card"><div class="ban-num ${rc(b.rank)}">#${b.rank}</div><div class="ban-body"><div class="ban-name">${b.op}</div><span class="chip ${b.rc}">Ban ${b.rate}</span><div class="ban-reason">${b.reason}</div></div></div>`;
+  document.getElementById('atk-bans').innerHTML=ATK_BANS.map(mk).join('');
+  document.getElementById('def-bans').innerHTML=DEF_BANS.map(mk).join('');
+}
+
+/* RENDER OP GRID */
+let currentSide='all',currentSearch='';
+function renderGrid(){
+  const g=document.getElementById('op-grid');
+  const ops=OPERATORS.filter(o=>{
+    const sOk=currentSide==='all'||o.side===currentSide;
+    const qOk=!currentSearch||o.name.toLowerCase().includes(currentSearch.toLowerCase());
+    return sOk&&qOk;
+  });
+  document.getElementById('op-count').textContent=`${ops.length} operadores`;
+  const dots=n=>[1,2,3].map(i=>`<div class="sd ${i<=n?'on':''}"></div>`).join('');
+  g.innerHTML=ops.map(o=>{
+    const ic=getIcon(o.name);
+    const icHtml=ic?`<img src="${ic}" alt="${o.name}" loading="lazy" onerror="this.parentElement.innerHTML='<span class=\\'op-icon-ph\\'>${o.name.substring(0,2).toUpperCase()}</span>'">`:`<span class="op-icon-ph">${o.name.substring(0,2).toUpperCase()}</span>`;
+    return`<div class="op-card" data-name="${o.name}">
+      <div class="op-stripe ${o.side.toLowerCase()}"></div>
+      <div class="op-body">
+        <div class="op-icon">${icHtml}</div>
+        <div class="op-name">${o.name}</div>
+        <div class="op-meta"><span class="op-badge ob-${o.side.toLowerCase()}">${o.side}</span><div class="spd">${dots(o.speed)}</div></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* RENDER OP DETAIL */
+function showDetail(name){
+  const op=OPERATORS.find(o=>o.name===name);
+  if(!op)return;
+  document.getElementById('grid-wrap').classList.add('hide');
+  document.getElementById('op-detail').classList.add('show');
+  const dots=n=>[1,2,3].map(i=>`<div class="sd ${i<=n?'on':''}"></div>`).join('');
+  const ic=getIcon(op.name);
+  const icHtml=ic?`<img src="${ic}" alt="${op.name}" onerror="this.parentElement.innerHTML='<span class=\\'d-icon-ph\\'>${op.name.substring(0,2).toUpperCase()}</span>'">`:`<span class="d-icon-ph">${op.name.substring(0,2).toUpperCase()}</span>`;
+  const attItem=(k,v)=>v&&v!=='—'?`<div class="att-item"><div class="att-key">${k}</div><div class="att-val">${v}</div></div>`:'';
+  const wCard=(label,w,alt)=>`<div class="lcard"><div class="lcard-label">${label}</div><div class="w-name">${w.name}</div><div class="att-grid">${attItem('Mira',w.scope)}${attItem('Cañón',w.barrel)}${attItem('Empuñadura',w.grip)}${attItem('Láser',w.laser)}</div>${alt?`<div class="lcard-alt"><div class="lcard-alt-lbl">Alternativa</div><div class="lcard-alt-val">${alt}</div></div>`:''}</div>`;
+  document.getElementById('detail-content').innerHTML=`
+    <div class="detail-hero">
+      <div class="d-icon">${icHtml}</div>
+      <div class="d-info">
+        <div style="margin-bottom:.3rem"><span class="op-badge ob-${op.side.toLowerCase()}">${op.side==='ATK'?'Atacante':'Defensor'}</span></div>
+        <div class="d-name">${op.name}</div>
+        <div class="d-spd">${dots(op.speed)}<span class="d-spd-lbl">${op.speed}-velocidad</span></div>
+      </div>
+    </div>
+    <div class="ability-box">
+      <div class="ab-tag">Habilidad especial</div>
+      <div class="ab-name">${op.abilityName}</div>
+      <div class="ab-desc">${op.abilityDesc}</div>
+    </div>
+    <div class="loadout-grid">${wCard('Arma Primaria',op.primary,op.altP)}${wCard('Arma Secundaria',op.secondary,null)}</div>
+    <div class="gadget-card">
+      <div class="lcard-label">Granada / Utilidad</div>
+      <div class="gadget-chips">${op.gadgets.map((g,i)=>`<span class="g-chip ${i===0?'pref':''}">${g}</span>`).join('')}</div>
+      ${op.gadgets.length>1?'<div class="pref-note">Resaltado: opción preferida en alto rango</div>':''}
+    </div>`;
+}
+function hideDetail(){
+  document.getElementById('op-detail').classList.remove('show');
+  document.getElementById('grid-wrap').classList.remove('hide');
+}
+
+/* RENDER RULES */
+function renderRules(){
+  document.getElementById('rules-grid').innerHTML=RULES.map(r=>`<div class="rule-card"><div class="rule-slot">${r.slot}</div><div class="rule-title">${r.title}</div><div class="rule-desc">${r.desc}</div></div>`).join('');
+  document.getElementById('role-grid').innerHTML=ROLES.map(r=>`<div class="role-card"><div class="role-name" style="color:${r.color}">${r.name}</div><div class="role-desc">${r.desc}</div></div>`).join('');
+}
+
+/* EVENTS */
+document.querySelectorAll('.nav-tabs a').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  document.querySelectorAll('.nav-tabs a').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  a.classList.add('active');
+  document.getElementById('tab-'+a.dataset.tab).classList.add('active');
+}));
+document.getElementById('map-search').addEventListener('input',e=>renderMaps(e.target.value));
+document.querySelectorAll('.filter-row .filter-btn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filter-row .filter-btn').forEach(x=>x.classList.remove('fa','fa-atk','fa-def'));
+  currentSide=b.dataset.side;
+  const cls=currentSide==='all'?'fa':currentSide==='ATK'?'fa-atk':'fa-def';
+  b.classList.add(cls);
+  renderGrid();
+}));
+document.getElementById('op-search').addEventListener('input',e=>{currentSearch=e.target.value;renderGrid();});
+document.getElementById('op-grid').addEventListener('click',e=>{
+  const c=e.target.closest('.op-card');if(c)showDetail(c.dataset.name);
+});
+document.getElementById('back-btn').addEventListener('click',hideDetail);
+document.getElementById('settings-btn').addEventListener('click',()=>{
+  document.getElementById('overlay').classList.add('show');
+  document.getElementById('api-input').value=localStorage.getItem('r6_api_key')||'';
+  updateApiStatus();
+});
+document.getElementById('close-settings').addEventListener('click',()=>document.getElementById('overlay').classList.remove('show'));
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.classList.remove('show');});
+document.getElementById('save-api-btn').addEventListener('click',async()=>{
+  const key=document.getElementById('api-input').value.trim();
+  if(!key)return;
+  localStorage.setItem('r6_api_key',key);
+  const btn=document.getElementById('save-api-btn');
+  const st=document.getElementById('api-status');
+  btn.textContent='Conectando…';btn.disabled=true;
+  st.className='api-status as-idle';st.textContent='Cargando desde r6data.com…';
+  const ic=await fetchIcons(key);
+  if(ic){icons=ic;st.className='api-status as-ok';st.textContent=`Conectado · ${Object.keys(ic).length} íconos cargados`;renderGrid();}
+  else{st.className='api-status as-err';st.textContent='Error — verificar API key. Íconos no disponibles.';}
+  btn.textContent='Guardar y conectar';btn.disabled=false;
+});
+
+/* INIT */
+loadCachedIcons();
+renderMaps('');renderBans();renderGrid();renderRules();
+const savedKey=localStorage.getItem('r6_api_key');
+const icTs=localStorage.getItem('r6_icons_ts');
+if(savedKey&&(!icTs||Date.now()-parseInt(icTs)>86400000)){
+  fetchIcons(savedKey).then(ic=>{if(ic){icons=ic;renderGrid();}});
+}
+</script>
+</body>
+</html>
