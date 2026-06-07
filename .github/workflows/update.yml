@@ -1,0 +1,37 @@
+name: Actualizar datos R6 Siege
+
+on:
+  schedule:
+    - cron: '0 10 * * 1'   # todos los lunes a las 10:00 UTC
+  workflow_dispatch:         # también se puede disparar manualmente
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependencias
+        run: pip install requests
+
+      - name: Ejecutar script de actualización
+        env:
+          R6DATA_API_KEY: ${{ secrets.R6DATA_API_KEY }}
+        run: python scripts/update_data.py
+
+      - name: Commit y push si hay cambios
+        run: |
+          git config user.name  "r6-bot"
+          git config user.email "bot@r6guide"
+          git add index.html
+          git diff --cached --quiet || git commit -m "auto: actualización datos $(date +'%Y-%m-%d')"
+          git push
